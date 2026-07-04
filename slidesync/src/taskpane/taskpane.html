@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SlideSync Remote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Office.js -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <!-- JSZip: used to read slide/notes text out of the .pptx package -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Firebase (compat build, simplest for a plain script tag) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>SlideSync Remote</h1>
+
+    <div id="setup-panel">
+      <p class="hint">Paste your Firebase config once, then click Connect.</p>
+      <textarea id="firebase-config" rows="6" placeholder='{"apiKey":"...","databaseURL":"https://YOUR-PROJECT.firebaseio.com", ...}'></textarea>
+      <button id="connect-btn">Connect</button>
+    </div>
+
+    <div id="session-panel" style="display:none;">
+      <p>Session code (enter this on your phone):</p>
+      <div id="session-code">------</div>
+      <button id="new-code-btn">Generate new code</button>
+      <button id="load-slides-btn">Load slide text</button>
+      <p id="status" class="hint"></p>
+      <p id="current-slide-preview" class="preview"></p>
+    </div>
+  </div>
+  <script src="taskpane.js"></script>
+</body>
+</html>
